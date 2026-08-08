@@ -218,9 +218,138 @@
   @media (prefers-reduced-motion: reduce){
     .cursor{ animation: none; }
   }
+
+  /* Elementos flutuantes discretos no fundo */
+  .bg-fx{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .bg-fx span{
+    position: absolute;
+    color: var(--text-dim);
+    font-size: 12px;
+    opacity: 0;
+    white-space: nowrap;
+    filter: blur(0.2px);
+    animation-name: drift;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+  .bg-fx span.amber{ color: var(--amber-dim); }
+  .bg-fx span.green{ color: var(--green); }
+  .bg-fx span.sm{ font-size: 10.5px; }
+  .bg-fx span.lg{ font-size: 14px; }
+  .bg-fx span.alt{ animation-name: drift2; }
+  .bg-fx span.alt2{ animation-name: drift3; }
+
+  .bg-fx span:nth-child(1){  left: 8%;  top: 78%; animation-duration: 30s; animation-delay: -4s; }
+  .bg-fx span:nth-child(2){  left: 82%; top: 12%; animation-duration: 34s; animation-delay: -18s; }
+  .bg-fx span:nth-child(3){  left: 20%; top: 8%;  animation-duration: 39s; animation-delay: -30s; }
+  .bg-fx span:nth-child(4){  left: 68%; top: 70%; animation-duration: 29s; animation-delay: -10s; }
+  .bg-fx span:nth-child(5){  left: 6%;  top: 40%; animation-duration: 36s; animation-delay: -22s; }
+  .bg-fx span:nth-child(6){  left: 90%; top: 55%; animation-duration: 31s; animation-delay: -35s; }
+  .bg-fx span:nth-child(7){  left: 40%; top: 90%; animation-duration: 38s; animation-delay: -14s; }
+  .bg-fx span:nth-child(8){  left: 12%; top: 18%; animation-duration: 32s; animation-delay: -8s;  }
+  .bg-fx span:nth-child(9){  left: 88%; top: 34%; animation-duration: 41s; animation-delay: -40s; }
+  .bg-fx span:nth-child(10){ left: 30%; top: 62%; animation-duration: 26s; animation-delay: -26s; }
+  .bg-fx span:nth-child(11){ left: 56%; top: 16%; animation-duration: 37s; animation-delay: -6s;  }
+  .bg-fx span:nth-child(12){ left: 74%; top: 88%; animation-duration: 32s; animation-delay: -32s; }
+  .bg-fx span:nth-child(13){ left: 3%;  top: 60%; animation-duration: 35s; animation-delay: -16s; }
+  .bg-fx span:nth-child(14){ left: 95%; top: 78%; animation-duration: 29s; animation-delay: -28s; }
+  .bg-fx span:nth-child(15){ left: 48%; top: 4%;  animation-duration: 40s; animation-delay: -12s; }
+  .bg-fx span:nth-child(16){ left: 62%; top: 46%; animation-duration: 33s; animation-delay: -20s; }
+  .bg-fx span:nth-child(17){ left: 16%; top: 94%; animation-duration: 31s; animation-delay: -38s; }
+  .bg-fx span:nth-child(18){ left: 34%; top: 30%; animation-duration: 38s; animation-delay: -2s;  }
+  .bg-fx span:nth-child(19){ left: 14%; top: 52%; animation-duration: 31s; animation-delay: -17s; }
+  .bg-fx span:nth-child(20){ left: 58%; top: 24%; animation-duration: 38s; animation-delay: -22s; }
+  .bg-fx span:nth-child(21){ left: 4%; top: 86%; animation-duration: 29s; animation-delay: -27s; }
+  .bg-fx span:nth-child(22){ left: 76%; top: 6%; animation-duration: 36s; animation-delay: -32s; }
+  .bg-fx span:nth-child(23){ left: 24%; top: 74%; animation-duration: 27s; animation-delay: -37s; }
+  .bg-fx span:nth-child(24){ left: 96%; top: 44%; animation-duration: 34s; animation-delay: -2s; }
+  .bg-fx span:nth-child(25){ left: 44%; top: 14%; animation-duration: 41s; animation-delay: -7s; }
+  .bg-fx span:nth-child(26){ left: 66%; top: 92%; animation-duration: 32s; animation-delay: -12s; }
+  .bg-fx span:nth-child(27){ left: 9%; top: 30%; animation-duration: 39s; animation-delay: -17s; }
+  .bg-fx span:nth-child(28){ left: 84%; top: 66%; animation-duration: 30s; animation-delay: -22s; }
+  .bg-fx span:nth-child(29){ left: 38%; top: 48%; animation-duration: 37s; animation-delay: -27s; }
+  .bg-fx span:nth-child(30){ left: 70%; top: 80%; animation-duration: 28s; animation-delay: -32s; }
+  .bg-fx span:nth-child(31){ left: 18%; top: 4%; animation-duration: 35s; animation-delay: -37s; }
+  .bg-fx span:nth-child(32){ left: 52%; top: 58%; animation-duration: 26s; animation-delay: -2s; }
+  .bg-fx span:nth-child(33){ left: 28%; top: 20%; animation-duration: 33s; animation-delay: -7s; }
+  .bg-fx span:nth-child(34){ left: 92%; top: 90%; animation-duration: 40s; animation-delay: -12s; }
+  .bg-fx span:nth-child(35){ left: 60%; top: 36%; animation-duration: 31s; animation-delay: -17s; }
+  .bg-fx span:nth-child(36){ left: 6%; top: 68%; animation-duration: 38s; animation-delay: -22s; }
+
+  @keyframes drift{
+    0%   { transform: translate(0, 0);          opacity: 0; }
+    8%   { opacity: 0.28; }
+    50%  { transform: translate(70px, -95px);   opacity: 0.16; }
+    92%  { opacity: 0.28; }
+    100% { transform: translate(-32px, 40px);   opacity: 0; }
+  }
+  @keyframes drift2{
+    0%   { transform: translate(0, 0) rotate(0deg);          opacity: 0; }
+    10%  { opacity: 0.24; }
+    50%  { transform: translate(-85px, 65px) rotate(8deg);   opacity: 0.13; }
+    90%  { opacity: 0.24; }
+    100% { transform: translate(46px, -52px) rotate(0deg);   opacity: 0; }
+  }
+  @keyframes drift3{
+    0%   { transform: translate(0, 0);          opacity: 0; }
+    12%  { opacity: 0.2; }
+    50%  { transform: translate(-52px, -80px);  opacity: 0.12; }
+    88%  { opacity: 0.2; }
+    100% { transform: translate(58px, 28px);    opacity: 0; }
+  }
+
+  .wrap{ position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-fx span{ animation: none; opacity: 0.08; }
+  }
 </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true">
+  <span>01</span>
+  <span class="amber">$</span>
+  <span>{ }</span>
+  <span class="green alt">0x2f</span>
+  <span>10</span>
+  <span class="amber alt2">~</span>
+  <span>#mqtt</span>
+  <span class="sm alt">01001</span>
+  <span class="green">[ok]</span>
+  <span class="amber sm alt2">192.168.0.x</span>
+  <span>&lt;/&gt;</span>
+  <span class="lg alt">::</span>
+  <span class="green sm">0xA3</span>
+  <span class="amber">// todo</span>
+  <span class="alt2">--verbose</span>
+  <span class="sm">null</span>
+  <span class="green alt">true</span>
+  <span class="amber lg alt2">*</span>
+  <span class="sm">0b10</span>
+  <span class="amber alt">await</span>
+  <span class="green sm alt2">200</span>
+  <span>[ ]</span>
+  <span class="alt">px</span>
+  <span class="amber sm">git</span>
+  <span class="green alt2">-&gt;</span>
+  <span class="lg">01</span>
+  <span class="amber alt">404</span>
+  <span class="sm alt2">json</span>
+  <span class="green">$_</span>
+  <span>0x7f</span>
+  <span class="amber lg alt2">#</span>
+  <span class="sm alt">ok</span>
+  <span class="green sm">MQTT</span>
+  <span class="alt2">const</span>
+  <span class="amber">10.0.0.x</span>
+  <span class="green lg alt">::1</span>
+</div>
 <div class="wrap">
   <div class="term">
     <div class="term-bar">
